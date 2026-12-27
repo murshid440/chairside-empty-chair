@@ -54,13 +54,13 @@ PAGE = """<!doctype html><title>Chairside</title>
 <div id=b></div>
 <button onclick="d(true)">Approve</button><button onclick="d(false)">Reject</button>
 <script>
-const ev=%s; ev.forEach(e=>{let b=document.createElement('button');b.textContent=e;
+const ev=__EVENTS__; ev.forEach(e=>{let b=document.createElement('button');b.textContent=e;
 b.onclick=()=>fetch('/event/'+e,{method:'POST'}).then(r=>r.json()).then(show);b.style.margin='.3rem';document.getElementById('b').append(b)});
 function d(a){fetch('/decide/'+a,{method:'POST'}).then(r=>r.json()).then(show)}
 function show(s){f.textContent=s.face.join('\\n');m.textContent=s.mood+': '+s.message;
 p.textContent=s.pending_approval||'Nothing pending. Nothing sends without approval.'}
 fetch('/state').then(r=>r.json()).then(show);
-</script>""" % json.dumps(list(EVENTS))
+</script>""".replace("__EVENTS__", json.dumps(list(EVENTS)))
 
 class H(BaseHTTPRequestHandler):
     def _json(self, obj, code=200):

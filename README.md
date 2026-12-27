@@ -45,7 +45,7 @@ auth, and rate limits before any real messaging integration.
 
 ## Tests
 ```bash
-python3 -m pytest tests/ -q   # or run the three asserts by hand
+python3 -m unittest discover -s tests   # no dependencies
 ```
 
 ## Why it should win
